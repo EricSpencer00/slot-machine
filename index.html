@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3 Imperial Pots Slots</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="casino-container">
+        
+        <!-- Top Bar: Balance & Cashier -->
+        <header class="top-bar">
+            <div class="logo">IMPERIAL POTS</div>
+            <div class="wallet-display">
+                <span class="label">BALANCE:</span>
+                <span id="wallet-balance" class="amount">$1,000.00</span>
+                <button id="add-funds-btn" class="action-btn small">Add Funds</button>
+                <button id="cash-out-btn" class="action-btn small danger">Cash Out</button>
+            </div>
+        </header>
+
+        <!-- 3 Pots Area -->
+        <div class="pots-area">
+            <div class="pot-container" id="pot-red-container">
+                <div class="pot-label">GRAND JACKPOT</div>
+                <img src="static/images/pot.svg" class="pot-img red-pot" id="pot-red">
+                <div class="pot-glow red"></div>
+            </div>
+            <div class="pot-container" id="pot-blue-container">
+                <div class="pot-label">FREE SPINS</div>
+                <img src="static/images/pot.svg" class="pot-img blue-pot" id="pot-blue">
+                <div class="pot-glow blue"></div>
+            </div>
+            <div class="pot-container" id="pot-green-container">
+                <div class="pot-label">HOLD & SPIN</div>
+                <img src="static/images/pot.svg" class="pot-img green-pot" id="pot-green">
+                <div class="pot-glow green"></div>
+            </div>
+        </div>
+
+        <!-- Main Slot Machine Area -->
+        <main class="slot-machine">
+            <div class="glass-frame">
+                <div class="reels-container" id="reels-container">
+                    <!-- Reels injected by JS -->
+                </div>
+                <div id="win-presentation" class="win-presentation hidden">
+                    <div class="win-text">BIG WIN!</div>
+                    <div class="win-amount" id="win-amount-display">$0.00</div>
+                </div>
+            </div>
+
+            <div class="machine-message" id="message-display">PLACE YOUR BET</div>
+
+            <!-- Dashboard / Controls -->
+            <div class="control-panel">
+                <div class="bet-controls">
+                    <div class="control-group">
+                        <label>LINES</label>
+                        <div class="stepper">
+                            <button id="lines-minus">-</button>
+                            <span id="lines-value">5</span>
+                            <button id="lines-plus">+</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label>BET PER LINE</label>
+                        <div class="stepper">
+                            <button id="bet-minus">-</button>
+                            <span id="bet-value">$1.00</span>
+                            <button id="bet-plus">+</button>
+                        </div>
+                    </div>
+                    <div class="control-group info-display">
+                        <label>TOTAL BET</label>
+                        <span id="total-bet-display">$5.00</span>
+                    </div>
+                     <div class="control-group info-display">
+                        <label>LAST WIN</label>
+                        <span id="last-win-display">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="max-bet-btn" class="secondary-btn">MAX BET</button>
+                    <button id="spin-btn" class="primary-btn spin-button"><span class="spin-text">SPIN</span></button>
+                    <button id="auto-spin-btn" class="secondary-btn">AUTO</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="add-funds-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Add Funds to Wallet</h2>
+            <div class="amount-options">
+                <button class="fund-opt" data-amount="20">$20</button>
+                <button class="fund-opt" data-amount="50">$50</button>
+                <button class="fund-opt" data-amount="100">$100</button>
+                <button class="fund-opt" data-amount="500">$500</button>
+            </div>
+            <button id="close-funds-modal" class="close-btn">Cancel</button>
+        </div>
+    </div>
+
+    <div id="cash-out-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Cash Out</h2>
+            <p>Processing transfer of <span id="cash-out-amount" class="highlight"></span> to your bank account...</p>
+            <div class="loader"></div>
+            <p class="small-text">This will take a few seconds.</p>
+        </div>
+    </div>
+
+    <!-- Red Bonus: Jackpot Pick -->
+    <div id="red-bonus-modal" class="modal hidden">
+        <div class="modal-content large">
+            <h2 class="gold-text">GRAND JACKPOT PICK</h2>
+            <p>Match 3 symbols to win the corresponding Jackpot!</p>
+            <div class="jackpot-meters">
+                <div class="meter" id="meter-mini">MINI: $10 <span class="dots"></span></div>
+                <div class="meter" id="meter-minor">MINOR: $50 <span class="dots"></span></div>
+                <div class="meter" id="meter-major">MAJOR: $200 <span class="dots"></span></div>
+                <div class="meter" id="meter-grand">GRAND: $1000 <span class="dots"></span></div>
+            </div>
+            <div class="pick-grid" id="jackpot-pick-grid">
+                <!-- Coins injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Blue Bonus: Free Spins Intro -->
+    <div id="blue-bonus-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="blue-text">FREE SPINS TRIGGERED!</h2>
+            <p>You have won 5 Free Spins with a 3x Multiplier!</p>
+            <button id="start-free-spins-btn" class="primary-btn">START</button>
+        </div>
+    </div>
+
+    <!-- Green Bonus: Hold & Spin Intro -->
+    <div id="green-bonus-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="green-text">HOLD & SPIN TRIGGERED!</h2>
+            <p>Collect cash coins. Respins reset to 3 when a coin lands!</p>
+            <button id="start-hold-spin-btn" class="primary-btn">START</button>
+        </div>
+    </div>
+
+    <script src="static/script.js"></script>
+</body>
+</html>
